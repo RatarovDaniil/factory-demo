@@ -1,0 +1,5 @@
+name: board-get-keyerror
+why: Callers expect KeyError for a missing board.
+change:
+  Board@1:
+    - change_operation: { name: get, note: "raises KeyError when the board does not exist" }
