@@ -1,0 +1,6 @@
+name: add-label
+why: Parallel-change test with a brand new object.
+change:
+  Label@0:
+    - add_object: {}
+    - add_field: { name: name, type: string }
