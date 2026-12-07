@@ -6,3 +6,4 @@ from dataclasses import dataclass
 class Board:
     id: int
     name: str
+    archived: bool | None = None

@@ -5,8 +5,8 @@ from dataclasses import replace
 from .model import Board
 
 _TABLE = '"board"'
-_FIELDS = ('name',)
-_COLUMNS = '"id", "name"'
+_FIELDS = ('name', 'archived')
+_COLUMNS = '"id", "name", "archived"'
 
 
 def _to_db(value):
@@ -17,12 +17,13 @@ def _from_row(row) -> Board:
     return Board(
         id=row[0],
         name=row[1],
+        archived=bool(row[2]) if row[2] is not None else None,
     )
 
 
-def insert(db: sqlite3.Connection, *, name: str) -> Board:
-    cur = db.execute('INSERT INTO "board" ("name") VALUES (?)', [_to_db(name)])
-    return Board(id=cur.lastrowid, name=name)
+def insert(db: sqlite3.Connection, *, name: str, archived: bool | None = None) -> Board:
+    cur = db.execute('INSERT INTO "board" ("name", "archived") VALUES (?, ?)', [_to_db(name), _to_db(archived)])
+    return Board(id=cur.lastrowid, name=name, archived=archived)
 
 
 def get(db: sqlite3.Connection, id: int) -> Board | None:
