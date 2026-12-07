@@ -1,0 +1,5 @@
+name: board-archived
+why: Old boards should be hidden without deleting them.
+change:
+  Board@1:
+    - add_field: { name: archived, type: optional(bool) }
