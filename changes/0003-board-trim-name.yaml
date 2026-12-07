@@ -1,0 +1,5 @@
+name: board-trim-name
+why: Names typed with stray spaces should match.
+change:
+  Board@2:
+    - change_operation: { name: create, note: "trims the name" }
