@@ -8,5 +8,5 @@ def test_get(db):
 
 
 def test_get_missing(db):
-    with pytest.raises(LookupError):
+    with pytest.raises(KeyError):
         board.get(db, 999)
