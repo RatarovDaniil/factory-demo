@@ -1,4 +1,4 @@
-factory_version = "0.1.0"
+factory_version = "0.2.0"
 
 # Third-party packages that operations may import.
 allowed_imports = []
